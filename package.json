@@ -1,0 +1,38 @@
+{
+  "name": "ai-tree-builder",
+  "productName": "AI Tree Builder",
+  "version": "1.0.0",
+  "description": "A lightweight, locally-run desktop application designed to instantly parse and build project folder structures from AI-generated text.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.niko.aitreebuilder",
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Development"
+    },
+    "asar": true,
+    "files": [
+      "**/*",
+      "!dist/*",
+      "!build/*",
+      "!*.md",
+      "!setup.bat",
+      "!setup.sh"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3"
+  }
+}
